@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>記憶翻牌挑戰</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+        body {
+            background-color: #1e272e;
+            color: #f5f6fa;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 25px 15px;
+        }
+        .container {
+            width: 100%;
+            max-width: 480px;
+            background: #2f3640;
+            padding: 24px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+        h1 {
+            font-size: 26px;
+            margin-bottom: 10px;
+            color: #fbc531;
+        }
+        .instructions {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 12px 15px;
+            border-radius: 8px;
+            font-size: 14px;
+            line-height: 1.5;
+            color: #dcdde1;
+            margin-bottom: 18px;
+            text-align: left;
+        }
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .stat-box {
+            background: #353b48;
+            padding: 10px 8px;
+            border-radius: 8px;
+        }
+        .stat-label {
+            font-size: 12px;
+            color: #a4b0be;
+            margin-bottom: 4px;
+        }
+        .stat-value {
+            font-size: 18px;
+            font-weight: bold;
+            color: #fff;
+        }
+        .stat-value.highlight {
+            color: #4cd137;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .card {
+            aspect-ratio: 1 / 1;
+            background-color: #40739e;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            cursor: pointer;
+            user-select: none;
+            transition: transform 0.2s, background-color 0.2s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+        .card:hover:not(.flipped):not(.matched) {
+            background-color: #487eb0;
+            transform: translateY(-2px);
+        }
+        .card.flipped, .card.matched {
+            background-color: #f5f6fa;
+            cursor: default;
+            transform: rotateY(180deg);
+        }
+        .card.matched {
+            background-color: #4cd137;
+            box-shadow: 0 0 10px rgba(76, 209, 55, 0.4);
+        }
+        .card span {
+            display: none;
+            transform: rotateY(-180deg);
+        }
+        .card.flipped span, .card.matched span {
+            display: block;
+        }
+        .btn {
+            width: 100%;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #1e272e;
+            background-color: #fbc531;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color
